@@ -71,11 +71,11 @@ const SocialLinks: React.FC<{ className?: string }> = ({ className = "" }) => (
       }
     />
     <SocialButton 
-      href={PERSONAL_INFO.socials.strava}
-      label="Strava"
+      href={PERSONAL_INFO.socials.x}
+      label="X"
       icon={
         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M15.387 17.944l-2.089-4.116h-3.065l5.154 10.172 5.155-10.172h-3.066l-2.089 4.116zm-4.009-4.405l-4.136-8.163-4.137 8.163h3.088l1.049-2.055 1.048 2.055h3.088z"/>
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
         </svg>
       }
     />

@@ -35,7 +35,7 @@ export const PERSONAL_INFO = {
   socials: {
     github: "https://www.github.com/mc-cat-tty",
     linkedin: "https://www.linkedin.com/in/francesco-mecatti-cs",
-    strava: "https://strava.app.link/MmPRIf1ZNYb",
+    x: "https://x.com/FrancescoMecat2",
   }
 };
 
