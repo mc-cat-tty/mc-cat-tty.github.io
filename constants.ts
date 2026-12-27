@@ -1,4 +1,5 @@
 import { Project, Note } from './types';
+import { BLOG_PATHS } from './routes';
 
 // Images import
 import avatarImg from "./imgs/avatar.jpg"
@@ -68,7 +69,7 @@ export const PROJECTS: Project[] = [
     imageUrl: paavImg,
     tags: ['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib'],
     link: 'https://github.com/mc-cat-tty/paav-assignments',
-    readMore: '/blog/#/ad-assignments'
+    readMore: BLOG_PATHS.adAssignments
   },
   {
     title: 'HPC Assignments',
@@ -112,7 +113,7 @@ export const PROJECTS: Project[] = [
     tags: ['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'CMake'],
     link: 'https://github.com/ent0n29/compilers-assignments',
     imageFit: 'contain',
-    readMore: '/blog/#/llvm-backend-assignments'
+    readMore: BLOG_PATHS.llvmBackendAssignments
   },
   {
     title: 'Kaleidoscope Compiler',

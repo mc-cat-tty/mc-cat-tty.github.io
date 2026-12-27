@@ -1,6 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { SITE_PATHS } from './routes';
+import { redirectLegacyHash } from './redirectLegacyHash';
+
+redirectLegacyHash(SITE_PATHS.home, Object.values(SITE_PATHS));
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

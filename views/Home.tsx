@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PERSONAL_INFO, PROJECTS, NOTES } from '../constants';
+import { SITE_PATHS } from '../routes';
 import ProjectCard from '../components/ProjectCard';
 import NoteCard from '../components/NoteCard';
 
@@ -129,7 +130,7 @@ const Home: React.FC = () => {
         <div className="flex justify-between items-end border-b-2 border-stone-200 pb-4">
           <h2 className="font-serif text-3xl font-bold text-ink">Latest Projects</h2>
           <Link 
-            to="/projects" 
+            to={SITE_PATHS.projects} 
             className="font-sans font-bold text-sm text-stone-500 hover:text-ink transition-colors flex items-center gap-1 group"
           >
             View all 
@@ -148,7 +149,7 @@ const Home: React.FC = () => {
         <div className="flex justify-between items-end border-b-2 border-stone-200 pb-4">
           <h2 className="font-serif text-3xl font-bold text-ink">Recent Notes</h2>
           <Link 
-            to="/notes" 
+            to={SITE_PATHS.notes} 
             className="font-sans font-bold text-sm text-stone-500 hover:text-ink transition-colors flex items-center gap-1 group"
           >
             View all 

@@ -1,7 +1,9 @@
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
-import { viteStaticCopy } from 'vite-plugin-static-copy'; 
+import { viteStaticCopy } from 'vite-plugin-static-copy';
+import routePages from './build-plugins/routePages';
+import { SITE_PATHS, BLOG_HOME, BLOG_PATHS } from './routes';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
@@ -12,6 +14,10 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [
         react(),
+        routePages({
+          'index.html': Object.values(SITE_PATHS),
+          'blog/index.html': [BLOG_HOME, ...Object.values(BLOG_PATHS)],
+        }),
         viteStaticCopy({
           targets: [
             {
