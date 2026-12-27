@@ -28,12 +28,14 @@ export const PERSONAL_INFO = {
   name: "Francesco Mecatti",
   role: "Graduate Computer Science Student",
   bio: `
-  I am a Master's student of Computer Science at the [University of Modena and Reggio Emilia](https://www.unimore.it/en) and I am really into robotic and autonomous systems.\
-  Over the past few years, I spent most of my time working on the platform side of these systems; as of now, I am studying to become proficient also in the learning-based algorithms towards which robotics is increasingly shifting.\
-  Outside of CS-related topics, I enjoy learning about and experimenting with electronics and digital modelling & fabrication.
-  Recently, I dipped my toe into the world of cybersecurity by competing in [CyberChallenge.IT](https://cyberchallenge.it/en) with the HackingMoRe team.\
-  Previously, during my three years of Bachelor's, I was involved in my university's Formula Student team [MMR E-Driverless](https://www.moremodenaracing.it).
-  You can view my full educational background and work experiences on my [LinkedIn profile](https://www.linkedin.com/in/francesco-mecatti-cs).
+  I am a Master's student in Computer Science at the [University of Modena and Reggio Emilia](https://www.unimore.it/en) and I am really into robotic and autonomous systems.\
+  Over the past few years, I have spent most of my time working on the platform side of these systems; I am now also studying the learning-based algorithms towards which robotics is increasingly shifting.\
+  Outside of CS-related topics, I enjoy learning about and experimenting with electronics and digital modeling & fabrication.
+  I am currently a visiting student at the Italian Institute of Technology, where I am working on my thesis on human pose estimation with event cameras.\
+  In 2026, I spent 6 months as a Software Engineering intern at the supercar manufacturer [Ferrari S.p.A.](https://www.ferrari.com/)\
+  During 2025, I dipped my toe into the world of cybersecurity by competing in [CyberChallenge.IT](https://cyberchallenge.it/en) with the HackingMoRe team.\
+  Previously, during my three years of Bachelor's degree, I was involved in my university's Formula Student team, [MMR E-Driverless](https://www.moremodenaracing.it).
+  You can view my full educational background and work experience on my [LinkedIn profile](https://www.linkedin.com/in/francesco-mecatti-cs).
   `,
   avatar: avatarImg,
   socials: {
@@ -136,7 +138,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'TriCore Dev. Env.',
     date: 'Mar 2024',
-    description: 'Containerized enviroment for HighTec Tricore GCC + ERIKA Enterprise. Running on Linux and MacOS. Developed during my Bachelor\'s internship to facilitate firmware build for AURIX Tricore boards.',
+    description: 'Containerized environment for HighTec Tricore GCC + ERIKA Enterprise. Running on Linux and MacOS. Developed during my Bachelor\'s internship to facilitate firmware build for AURIX Tricore boards.',
     imageUrl: tricoreImg,
     tags: ['Docker', 'Tricore GCC', 'Infineon AURIX', 'ERIKA Enterprise'],
     link: 'https://github.com/mc-cat-tty/tricore-dev-env',
