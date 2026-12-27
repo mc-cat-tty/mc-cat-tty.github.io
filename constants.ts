@@ -18,6 +18,8 @@ import kriaOsImg from "./imgs/kria-os.png"
 import kriaFpgaImg from "./imgs/kria-fpga.png"
 import doorbellPcbImg from "./imgs/doorbell-pcb.png"
 import canSatImg from "./imgs/cansat.png"
+import diffTextGen from "./imgs/diffusion-texture-gen.jpeg"
+import proteinDesignHackathon from "./imgs/protein-design-hackathon.jpeg"
 
 
 export const PERSONAL_INFO = {
@@ -41,6 +43,23 @@ export const PERSONAL_INFO = {
 
 
 export const PROJECTS: Project[] = [
+  {
+    title: 'Protein Design Hackathon',
+    date: 'May 2026',
+    description: '24H to find a computationally designed protein to inhibit the function of Fibroblast Growth Factor Receptor 2.',
+    imageUrl: proteinDesignHackathon,
+    tags: ['BoltzGen', 'AlphaFold', 'PyMOL'],
+    link: 'https://bsse.ethz.ch/news-and-events/d-bsse-news/2026/06/24-hours-of-protein-design.html'
+  },
+  {
+    title: 'Diffusion Texture Generator',
+    date: 'Jan 2026',
+    description: 'Experiments on Stable Diffusion Inpainting v1.5, used as a neural texture generator, guided by a reference texture and an input anchor patch.',
+    imageUrl: diffTextGen,
+    tags: ['PyTorch', 'HF Diffusers', 'IP Adapter', 'Context Free Guidance'],
+    link: 'https://github.com/mc-cat-tty/diffusion-texture-generator',
+    readMore: 'https://github.com/mc-cat-tty/diffusion-texture-generator/blob/main/report.pdf'
+  },
   {
     title: 'AD Vehicles Assignments',
     date: 'Nov 2024',
