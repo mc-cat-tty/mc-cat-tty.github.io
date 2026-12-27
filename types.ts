@@ -6,6 +6,7 @@ export interface Project {
   tags: string[];
   imageFit?: 'cover' | 'contain';
   readMore?: string;
+  date?: string;  // Start month, e.g. 'Nov 2024', hidden when empty
 }
 
 export interface Note {

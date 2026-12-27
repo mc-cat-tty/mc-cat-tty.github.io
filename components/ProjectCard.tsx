@@ -31,6 +31,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           />
         </div>
         <div className="p-6 flex flex-col flex-grow">
+          {project.date && (
+            <span className="mb-1 text-xs font-sans font-semibold text-stone-500 uppercase tracking-wide">
+              {project.date}
+            </span>
+          )}
           <div className="flex justify-between items-start mb-2">
             <h3 className="font-serif font-bold text-xl text-ink group-hover:text-stone-600 transition-colors">
               {project.title}

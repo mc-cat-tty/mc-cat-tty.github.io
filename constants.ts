@@ -43,6 +43,7 @@ export const PERSONAL_INFO = {
 export const PROJECTS: Project[] = [
   {
     title: 'AD Vehicles Assignments',
+    date: 'Nov 2024',
     description: 'Assignments for the "Autonomous Driving Vehicles" course. Experimenting with LiDAR clustering, pose estimation, vehicles modeling, trajectory planning and modern controls.',
     imageUrl: paavImg,
     tags: ['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib'],
@@ -51,6 +52,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'HPC Assignments',
+    date: 'Nov 2024',
     description: 'Assignments for the "High Performance Computing" course. Experimenting with OpenMP, CUDA, and Xilinx Vitis.',
     imageUrl: hpcImg,
     tags: ['C++', 'CUDA', 'OpenMP', 'Vitis', 'Make'],
@@ -58,6 +60,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'AS Manager',
+    date: 'Jul 2024',
     description: 'Autonomous System Manager for a Formula Student racing car. Implements a node orchestrator and safety supervisor as defined in the FSG rulebook.',
     imageUrl: asManagerImg,
     tags: ['C++ 23', 'ROS2', 'RCLCPP', 'CMake'],
@@ -65,6 +68,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Kria OS',
+    date: 'May 2024',
     description: 'Real-time Linux recipes and layers for the Xilinx Kria KR260. Based on Yocto/BitBake stack.',
     imageUrl: kriaOsImg,
     tags: ['Xilinx Ultrascale+', 'Linux Kernel', 'PREEMPT_RT', 'SCHED_EDF', 'Devicetree', 'Yocto', 'BitBake', 'Bash'],
@@ -73,6 +77,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Kria Hardware Description',
+    date: 'Jun 2024',
     description: 'Vivado hardware description for Kria KR260\'s FPGA. Contains simple signal routing from SoM to carrier board pins.',
     imageUrl: kriaFpgaImg,
     tags: ['Xilinx Ultrascale+', 'Vivado', 'TCL', 'RTL Synth'],
@@ -81,6 +86,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'LLVM Backend Assignments',
+    date: 'Mar 2024',
     description: 'Custom LLVM 17 transformation passes. Assignments for the "Formal Languages and Compilers" course, front-end module.',
     imageUrl: llvmBackendImg,
     tags: ['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'CMake'],
@@ -90,6 +96,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Kaleidoscope Compiler',
+    date: 'Jul 2024',
     description: 'Kaleidoscope to LLVM IR front-end compiler. Final project for the "Formal Languages and Compilers" course, front-end module.',
     imageUrl: kcompilerImg,
     tags: ['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'Flex', 'Bison', 'M4', 'Make'],
@@ -97,6 +104,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'TriCore Dev. Env.',
+    date: 'Mar 2024',
     description: 'Containerized enviroment for HighTec Tricore GCC + ERIKA Enterprise. Running on Linux and MacOS. Developed during my Bachelor\'s internship to facilitate firmware build for AURIX Tricore boards.',
     imageUrl: tricoreImg,
     tags: ['Docker', 'Tricore GCC', 'Infineon AURIX', 'ERIKA Enterprise'],
@@ -105,6 +113,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'MMR Stock Manager',
+    date: 'May 2024',
     description: 'Electronic components stock manager for MMR Driverless Formula Student team. Final project of Web Technologies course. Embeds a small recommendation system.',
     imageUrl: mmrStockImg,
     tags: ['Python3', 'Django', 'Javascript', 'jQuery', 'Bootstrap 5', 'WebSocket', 'DB modeling', 'REST', 'ORM'],
@@ -114,6 +123,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'PlaceRank',
+    date: 'Jan 2024',
     description: 'Full-text sentiment-aware search engine on Airbnb listings. First experience with IR and NLP models.',
     imageUrl: placerankImg,
     tags: ['Python3', 'NLP', 'BERT', 'GPT', 'Terminal UI'],
@@ -122,6 +132,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'PersonalFinance',
+    date: 'Jan 2023',
     description: 'A GUI personal finance tracking tool. Written in Java for OOP exam. Demonstrates OOP principles and heavily exploits Java streams.',
     imageUrl: personalFinanceImg,
     tags: ['Java SE 11', 'Swing', 'Doxygen'],
@@ -130,6 +141,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'CanSat',
+    date: 'Mar 2021',
     description: 'Mini satellite deployed at an altitude of 1km using a rocket. Designed from scratch including mechanical parts, electronic circuitry, onboard firmware, ground antenna and ground station software.',
     imageUrl: canSatImg,
     tags: ['C', 'FreeRTOS', 'Python3', 'InfluxDB', 'LoRa protocol', 'KiCAD', 'Fusion360'],
@@ -139,6 +151,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'PlanarEvolvedAntenna',
+    date: 'May 2023',
     description: 'Radiation pattern optimizer for planar antennas via a genetic algorithm. Some experiments have been carried out to test the effectiveness of different variations of the GA.',
     imageUrl: evolvedAntennaImg,
     tags: ['Python3', 'NEC2', 'Numpy', 'Matplotlib'],
@@ -146,6 +159,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'DoorbellCamDaemon',
+    date: 'May 2022',
     description: 'People recognition server for a contactless doorbell system. Particular attention was paid to coding style and design patterns.',
     imageUrl: doorbellImg,
     tags: ['C++', 'YOLOv5', 'RTSP', 'MQTT', 'Docker'],
@@ -153,6 +167,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'IBM Model F Retrofit',
+    date: 'Aug 2020',
     description: 'Retrofitting an old IBM Model F XT keyboard with an ESP32. Weekend project during the high school.',
     imageUrl: ibmModelFImg,
     tags: ['ESP32', 'Arduino Framework'],
@@ -160,6 +175,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'DoorbellCamPhy',
+    date: 'Jun 2022',
     description: '3D models and a PCB for the DoorbellCam project.',
     imageUrl: doorbellPcbImg,
     tags: ['Fusion 360', 'KiCad'],
