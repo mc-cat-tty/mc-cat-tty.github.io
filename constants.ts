@@ -21,6 +21,7 @@ import doorbellPcbImg from "./imgs/doorbell-pcb.png"
 import canSatImg from "./imgs/cansat.png"
 import diffTextGen from "./imgs/diffusion-texture-gen.jpeg"
 import proteinDesignHackathon from "./imgs/protein-design-hackathon.jpeg"
+import dronesPlatooningSim from "./imgs/drones-platooning-sim.jpeg"
 
 
 export const PERSONAL_INFO = {
@@ -45,6 +46,14 @@ export const PERSONAL_INFO = {
 
 
 export const PROJECTS: Project[] = [
+  {
+    title: 'Drones Platooning Simulator',
+    date: 'Oct 2026',
+    description: 'Project for the "Distributed Algorithms" lab. Showcases ZeroC ICE, a distributed object framework, in a multi-robot setting.',
+    imageUrl: dronesPlatooningSim,
+    tags: ['ZeroC ICE', 'Slice IDL', 'Pygame'],
+    link: 'https://github.com/mc-cat-tty/drones-platooning'
+  },
   {
     title: 'Protein Design Hackathon',
     date: 'May 2026',
