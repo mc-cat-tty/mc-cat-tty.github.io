@@ -31,7 +31,7 @@ export const PERSONAL_INFO = {
   I am a Master's student in Computer Science at the [University of Modena and Reggio Emilia](https://www.unimore.it/en) and I am really into robotic and autonomous systems.\
   Over the past few years, I have spent most of my time working on the platform side of these systems; I am now also studying the learning-based algorithms towards which robotics is increasingly shifting.\
   Outside of CS-related topics, I enjoy learning about and experimenting with electronics and digital modeling & fabrication.
-  I am currently a visiting student at the Italian Institute of Technology, where I am working on my thesis on human pose estimation with event cameras.\
+  I am currently a visiting student at the [Italian Institute of Technology](https://www.iit.it/en-US/robotics), where I am working on my thesis on human pose estimation with event cameras.\
   In 2026, I spent 6 months as a Software Engineering intern at the supercar manufacturer [Ferrari S.p.A.](https://www.ferrari.com/)\
   During 2025, I dipped my toe into the world of cybersecurity by competing in [CyberChallenge.IT](https://cyberchallenge.it/en) with the HackingMoRe team.\
   Previously, during my three years of Bachelor's degree, I was involved in my university's Formula Student team, [MMR E-Driverless](https://www.moremodenaracing.it).
