@@ -48,6 +48,7 @@ export const PROJECTS: Project[] = [
     date: 'May 2026',
     description: '24H to find a computationally designed protein to inhibit the function of Fibroblast Growth Factor Receptor 2.',
     imageUrl: proteinDesignHackathon,
+    imageFit: 'contain',
     tags: ['BoltzGen', 'AlphaFold', 'PyMOL'],
     link: 'https://bsse.ethz.ch/news-and-events/d-bsse-news/2026/06/24-hours-of-protein-design.html'
   },
