@@ -39,6 +39,7 @@ export const PERSONAL_INFO = {
     github: "https://www.github.com/mc-cat-tty",
     linkedin: "https://www.linkedin.com/in/francesco-mecatti-cs",
     x: "https://x.com/FrancescoMecat2",
+    scholar: "https://scholar.google.com/citations?user=wMwEUTcAAAAJ",
   }
 };
 
