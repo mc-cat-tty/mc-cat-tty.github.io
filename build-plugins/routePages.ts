@@ -1,36 +1,95 @@
-import type { Plugin } from 'vite';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'vite';
+import type { Plugin, ResolvedConfig, Rollup } from 'vite';
 
-// Maps an html entry (e.g. 'blog/index.html') to the paths handled by its React router
-type RoutePages = Record<string, string[]>;
+interface RoutePagesOptions {
+  // Maps an html entry (e.g. 'blog/index.html') to the paths handled by its React router
+  pages: Record<string, string[]>;
+  // Module exporting renderPage(path), which returns the html of a page
+  renderer: string;
+}
 
-const withTrailingSlash = (path: string) => path.endsWith('/') ? path : `${path}/`;
+type RenderPage = (path: string) => string;
 
-// Serves the right html entry for each route, both in dev mode and in the final build
-const routePages = (pages: RoutePages): Plugin => ({
-  name: 'route-pages',
+const EMPTY_ROOT = '<div id="root"></div>';
 
-  configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
-      const [path, query] = (req.url ?? '').split('?');
-      const entry = Object.keys(pages).find(html => pages[html].includes(withTrailingSlash(path)));
-      if (entry) req.url = `/${entry}${query ? `?${query}` : ''}`;
-      next();
-    });
-  },
+const withTrailingSlash = (url: string) => url.endsWith('/') ? url : `${url}/`;
 
-  generateBundle: {
-    order: 'post',
-    handler(_options, bundle) {
-      for (const [entry, paths] of Object.entries(pages)) {
-        const html = bundle[entry];
-        if (html?.type !== 'asset') this.error(`${entry} is missing from the build`);
-        for (const path of paths) {
-          const fileName = `${path.slice(1)}index.html`;
-          if (fileName !== entry) this.emitFile({ type: 'asset', fileName, source: html.source });
-        }
-      }
+// Bundles the renderer for Node and loads it
+const loadRenderer = async (renderer: string, config: ResolvedConfig): Promise<RenderPage> => {
+  const { output } = await build({
+    configFile: false,
+    root: config.root,
+    base: config.base,
+    mode: config.mode,
+    logLevel: 'warn',
+    publicDir: false,
+    resolve: { alias: config.resolve.alias },
+    ssr: { noExternal: true },
+    build: {
+      ssr: renderer,
+      write: false,
+      assetsDir: config.build.assetsDir,
+      rollupOptions: { output: { inlineDynamicImports: true } },
     },
-  },
-});
+  }) as Rollup.RollupOutput;
+
+  const dir = await mkdtemp(path.join(tmpdir(), 'prerender-'));
+  try {
+    const file = path.join(dir, 'renderer.mjs');
+    await writeFile(file, output[0].code);
+    return (await import(pathToFileURL(file).href)).renderPage;
+  } finally {
+    await rm(dir, { recursive: true });
+  }
+};
+
+// Serves the right html entry for each route in dev mode, and
+// writes an index.html with the prerendered content of each route in the final build
+const routePages = ({ pages, renderer }: RoutePagesOptions): Plugin => {
+  let config: ResolvedConfig;
+
+  return {
+    name: 'route-pages',
+
+    configResolved(resolvedConfig) {
+      config = resolvedConfig;
+    },
+
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [url, query] = (req.url ?? '').split('?');
+        const entry = Object.keys(pages).find(html => pages[html].includes(withTrailingSlash(url)));
+        if (entry) req.url = `/${entry}${query ? `?${query}` : ''}`;
+        next();
+      });
+    },
+
+    generateBundle: {
+      order: 'post',
+      async handler(_options, bundle) {
+        const renderPage = await loadRenderer(renderer, config);
+
+        for (const [entry, paths] of Object.entries(pages)) {
+          const html = bundle[entry];
+          if (html?.type !== 'asset') this.error(`${entry} is missing from the build`);
+
+          const template = html.source.toString();
+          if (!template.includes(EMPTY_ROOT)) this.error(`${entry} has no ${EMPTY_ROOT}`);
+
+          for (const url of paths) {
+            const fileName = `${url.slice(1)}index.html`;
+            const source = template.replace(EMPTY_ROOT, () => `<div id="root">${renderPage(url)}</div>`);
+            if (fileName === entry) html.source = source;
+            else this.emitFile({ type: 'asset', fileName, source });
+          }
+        }
+      },
+    },
+  };
+};
 
 export default routePages;

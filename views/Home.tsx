@@ -36,7 +36,7 @@ function HyperlinkReplace(str) {
     parts.push(textAfter);
   }
 
-  return <p>{parts}</p>;
+  return parts;
 }
 
 const SocialButton: React.FC<{ href: string; icon: React.ReactNode; label: string }> = ({ href, icon, label }) => (
@@ -114,9 +114,9 @@ const Home: React.FC = () => {
           <h2 className="font-sans text-xl md:text-2xl font-medium text-ink-light">
             {PERSONAL_INFO.role}
           </h2>
-          <p className="font-sans text-lg text-stone-600 leading-relaxed max-w-2xl text-left">
-            {PERSONAL_INFO.bio.split('\n').map(str => <p>{HyperlinkReplace(str)}</p>)}
-          </p>
+          <div className="font-sans text-lg text-stone-600 leading-relaxed max-w-2xl text-left">
+            {PERSONAL_INFO.bio.split('\n').map((str, index) => <p key={index}>{HyperlinkReplace(str)}</p>)}
+          </div>
           
           {/* Mobile Socials: Flex on mobile, Hidden on desktop */}
           <div className="flex md:hidden justify-center pt-4">

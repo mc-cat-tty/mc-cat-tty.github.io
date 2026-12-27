@@ -15,8 +15,11 @@ export default defineConfig(({ mode }) => {
       plugins: [
         react(),
         routePages({
-          'index.html': Object.values(SITE_PATHS),
-          'blog/index.html': [BLOG_HOME, ...Object.values(BLOG_PATHS)],
+          pages: {
+            'index.html': Object.values(SITE_PATHS),
+            'blog/index.html': [BLOG_HOME, ...Object.values(BLOG_PATHS)],
+          },
+          renderer: 'prerender.tsx',
         }),
         viteStaticCopy({
           targets: [

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './views/Home';
 import Projects from './views/Projects';
@@ -24,18 +24,16 @@ const ContentWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen flex flex-col font-sans selection:bg-stone-300 selection:text-ink">
-        <Navbar />
-        <ContentWrapper>
-          <Routes>
-            <Route path={SITE_PATHS.home} element={<Home />} />
-            <Route path={SITE_PATHS.projects} element={<Projects />} />
-            <Route path={SITE_PATHS.notes} element={<Notes />} />
-          </Routes>
-        </ContentWrapper>
-      </div>
-    </BrowserRouter>
+    <div className="min-h-screen flex flex-col font-sans selection:bg-stone-300 selection:text-ink">
+      <Navbar />
+      <ContentWrapper>
+        <Routes>
+          <Route path={SITE_PATHS.home} element={<Home />} />
+          <Route path={SITE_PATHS.projects} element={<Projects />} />
+          <Route path={SITE_PATHS.notes} element={<Notes />} />
+        </Routes>
+      </ContentWrapper>
+    </div>
   );
 };
 
