@@ -1,13 +1,32 @@
 import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import ExtNavbar from '@/components/ExtNavbar';
+import BlogPost from '../components/BlogPost';
+import Section from '../components/Section';
+import LinkList, { LinkItem } from '../components/LinkList';
 
-const LLVMBackendAssignments: React.FC = () => {
-  return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-stone-300 selection:text-ink">
-      <ExtNavbar title='LLVM Backend Assignments'/>
-    </div>
-  );
-};
+const RESOURCES: LinkItem[] = [
+  {
+    label: 'Standalone assignments',
+    href: 'https://github.com/ent0n29/compilers-assignments',
+  },
+  {
+    label: 'Assignments plugged into Clang codebase',
+    href: 'https://github.com/mc-cat-tty/llvm-17.0.6-compilers',
+  },
+  {
+    label: 'Data-flow Analysis (DFA) report',
+    href: '/public/dfa_report.pdf',
+  },
+];
+
+const LLVMBackendAssignments: React.FC = () => (
+  <BlogPost
+    title="LLVM Backend Assignments"
+    tags={['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'CMake']}
+  >
+    <Section title="Resources">
+      <LinkList items={RESOURCES} />
+    </Section>
+  </BlogPost>
+);
 
 export default LLVMBackendAssignments;

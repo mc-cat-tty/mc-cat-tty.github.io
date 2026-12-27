@@ -1,18 +1,40 @@
 import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import ExtNavbar from '@/components/ExtNavbar';
-import BlogHeader from '@/components/BlogHeader';
+import BlogPost from '../components/BlogPost';
+import Section from '../components/Section';
+import LinkList, { LinkItem } from '../components/LinkList';
 
-const ADAssignments: React.FC = () => {
-  return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-stone-300 selection:text-ink">
-      <ExtNavbar title='AD Vehicles Assignments'/>
-      <main class="flex-grow max-w-3xl mx-auto w-full px-6 py-12">
-        <BlogHeader title='Autonomous Driving Assignments' tags={['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib']} />
-        {/* // content */}
-      </main>
-    </div>
-  );
-};
+const REPO_URL = 'https://github.com/mc-cat-tty/paav-assignments/blob/main';
+
+const REPORTS: LinkItem[] = [
+  {
+    label: 'Particle filter',
+    href: `${REPO_URL}/3-particle-filter/Report_Particle_Filter.pdf`,
+  },
+  {
+    label: 'Vehicle Modeling',
+    href: `${REPO_URL}/4-vehicles-modeling/results/(1)%20Report%20Vehicle%20Modeling.pdf`,
+  },
+  {
+    label: 'Vehicle Controls',
+    href: `${REPO_URL}/5-controls/results/(2)%20Report%20Vehicle%20Controls.pdf`,
+  },
+  {
+    label: 'Planning',
+    href: `${REPO_URL}/6-planning/results/(3)%20Report%20Planning.pdf`,
+  },
+];
+
+const ADAssignments: React.FC = () => (
+  <BlogPost
+    title="Autonomous Driving Assignments"
+    navTitle="AD Vehicles Assignments"
+    tabTitle="Autonomous Driving Vehicles Assignments"
+    tags={['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib']}
+  >
+    <Section title="Reports">
+      <LinkList items={REPORTS} />
+    </Section>
+  </BlogPost>
+);
 
 export default ADAssignments;
