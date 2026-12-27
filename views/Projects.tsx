@@ -1,10 +1,16 @@
 import React from 'react';
 import { PROJECTS } from '../constants';
 import ProjectCard from '../components/ProjectCard';
+import PageMeta from '../components/PageMeta';
 
 const Projects: React.FC = () => {
   return (
     <div className="animate-fade-in py-8 space-y-8">
+      <PageMeta
+        title="Projects"
+        description="My presonal and academic projects."
+      />
+
       <div className="space-y-2">
         <h1 className="font-serif text-3xl font-bold text-ink">Projects</h1>
         <p className="font-sans text-stone-600">
@@ -35,14 +41,6 @@ const Projects: React.FC = () => {
             rel="noopener noreferrer"
             className="font-bold text-ink border-b-2 border-stone-400 hover:border-ink hover:bg-stone-200/50 transition-all duration-200"
           >ITIS E. Fermi</a>.<br></br>
-          
-          A comprehensive explanation of the HackingMoRe infrastructure has been published&ensp;
-          <a 
-            href="https://ieeexplore.ieee.org/document/11261629"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-ink border-b-2 border-stone-400 hover:border-ink hover:bg-stone-200/50 transition-all duration-200"
-          >here</a>.
         </p>
       </div>
 

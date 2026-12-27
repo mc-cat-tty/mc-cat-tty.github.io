@@ -2,10 +2,16 @@ import React from 'react';
 import { NOTES } from '../constants';
 import NoteCard from '../components/NoteCard';
 import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
 
 const Notes: React.FC = () => {
   return (
     <div className="animate-fade-in py-8 flex flex-col">
+      <PageMeta
+        title="Notes"
+        description="My open source notes."
+      />
+
       <div className="space-y-2 mb-8">
         <h1 className="font-serif text-3xl font-bold text-ink">Notes</h1>
         <p className="font-sans text-stone-600">

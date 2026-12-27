@@ -4,6 +4,7 @@ import { PERSONAL_INFO, PROJECTS, NOTES } from '../constants';
 import { SITE_PATHS } from '../routes';
 import ProjectCard from '../components/ProjectCard';
 import NoteCard from '../components/NoteCard';
+import PageMeta from '../components/PageMeta';
 
 const LINK_REGEX = /\[(.+?)\]\((.+?)\)/g;
 
@@ -90,6 +91,8 @@ const Home: React.FC = () => {
 
   return (
     <div className="animate-fade-in space-y-20 py-8">
+      <PageMeta description="Personal website of Francesco Mecatti, Master's student of Computer Science." />
+
       {/* Hero Section */}
       <section className="flex flex-col md:flex-row items-center gap-12">
         <div className="w-full md:w-1/3 flex flex-col items-center md:items-start gap-6">

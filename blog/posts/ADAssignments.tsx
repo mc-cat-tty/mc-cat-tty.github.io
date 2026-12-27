@@ -29,6 +29,7 @@ const ADAssignments: React.FC = () => (
     title="Autonomous Driving Assignments"
     navTitle="AD Vehicles Assignments"
     tabTitle="Autonomous Driving Vehicles Assignments"
+    description="Reports of the Autonomous Driving Vehicles course assignments: particle filter, vehicle modeling, vehicle controls and planning."
     tags={['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib']}
   >
     <Section title="Reports">

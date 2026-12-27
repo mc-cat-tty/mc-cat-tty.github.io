@@ -21,6 +21,7 @@ const RESOURCES: LinkItem[] = [
 const LLVMBackendAssignments: React.FC = () => (
   <BlogPost
     title="LLVM Backend Assignments"
+    description="Assignments of the Formal Languages and Compilers course: custom LLVM transformation passes and a report on data-flow analysis."
     tags={['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'CMake']}
   >
     <Section title="Resources">

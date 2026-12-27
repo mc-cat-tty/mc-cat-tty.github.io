@@ -1,9 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import ExtNavbar from '@/components/ExtNavbar';
 import BlogHeader from '@/components/BlogHeader';
+import PageMeta from '@/components/PageMeta';
 
 interface BlogPostProps {
   title: string;
+  description: string;  // Shown by search engines, keep it under 160 characters
   tags: string[];
   navTitle?: string;  // Shown in the navbar, defaults to title
   tabTitle?: string;  // Shown in the browser tab, defaults to title
@@ -11,15 +13,10 @@ interface BlogPostProps {
 }
 
 // Common layout of every blog post: navbar, header (tags + title) and article body
-const BlogPost: React.FC<BlogPostProps> = ({ title, tags, navTitle = title, tabTitle = title, children }) => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${tabTitle} | mec.cat`;
-    return () => { document.title = previousTitle; };
-  }, [tabTitle]);
-
+const BlogPost: React.FC<BlogPostProps> = ({ title, description, tags, navTitle = title, tabTitle = title, children }) => {
   return (
     <>
+      <PageMeta title={tabTitle} description={description} />
       <ExtNavbar title={navTitle} />
       <main className="flex-grow max-w-3xl mx-auto w-full px-6 py-12">
         <BlogHeader title={title} tags={tags} />

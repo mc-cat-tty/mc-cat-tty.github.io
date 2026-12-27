@@ -8,13 +8,14 @@ import type { Plugin, ResolvedConfig, Rollup } from 'vite';
 interface RoutePagesOptions {
   // Maps an html entry (e.g. 'blog/index.html') to the paths handled by its React router
   pages: Record<string, string[]>;
-  // Module exporting renderPage(path), which returns the html of a page
+  // Module exporting renderPage(path), which returns the content of a page and its <head> tags
   renderer: string;
 }
 
-type RenderPage = (path: string) => string;
+type RenderPage = (path: string) => { head: string; body: string };
 
 const EMPTY_ROOT = '<div id="root"></div>';
+const DEFAULT_TITLE = /<title>.*?<\/title>/;
 
 const withTrailingSlash = (url: string) => url.endsWith('/') ? url : `${url}/`;
 
@@ -79,10 +80,14 @@ const routePages = ({ pages, renderer }: RoutePagesOptions): Plugin => {
 
           const template = html.source.toString();
           if (!template.includes(EMPTY_ROOT)) this.error(`${entry} has no ${EMPTY_ROOT}`);
+          if (!DEFAULT_TITLE.test(template)) this.error(`${entry} has no <title>`);
 
           for (const url of paths) {
             const fileName = `${url.slice(1)}index.html`;
-            const source = template.replace(EMPTY_ROOT, () => `<div id="root">${renderPage(url)}</div>`);
+            const { head, body } = renderPage(url);
+            const source = template
+              .replace(DEFAULT_TITLE, defaultTitle => head || defaultTitle)
+              .replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`);
             if (fileName === entry) html.source = source;
             else this.emitFile({ type: 'asset', fileName, source });
           }
