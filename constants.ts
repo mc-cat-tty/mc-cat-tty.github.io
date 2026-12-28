@@ -29,13 +29,14 @@ export const PERSONAL_INFO = {
   role: "Graduate Computer Science Student",
   bio: `
   I am a Master's student in Computer Science at the [University of Modena and Reggio Emilia](https://www.unimore.it/en) and I am really into robotic and autonomous systems.\
-  Over the past few years, I have spent most of my time working on the platform side of these systems; I am now also studying the learning-based algorithms towards which robotics is increasingly shifting.\
+  Over the past few years, I have mostly worked on the platform side of these systems; I am now also studying the learning-based algorithms towards which robotics is increasingly shifting.\
   Outside of CS-related topics, I enjoy learning about and experimenting with electronics and digital modeling & fabrication.
-  I am currently a visiting student at the [Italian Institute of Technology](https://www.iit.it/en-US/robotics), where I am working on my thesis on human pose estimation with event cameras.\
+  I am currently a visiting student researcher at the [Italian Institute of Technology](https://www.iit.it/en-US/), where I am working on my Master's thesis on human pose estimation with event cameras.\
   In 2026, I spent 6 months as a Software Engineering intern at the supercar manufacturer [Ferrari S.p.A.](https://www.ferrari.com/)\
   During 2025, I dipped my toe into the world of cybersecurity by competing in [CyberChallenge.IT](https://cyberchallenge.it/en) with the HackingMoRe team.\
-  Previously, during my three years of Bachelor's degree, I was involved in my university's Formula Student team, [MMR E-Driverless](https://www.moremodenaracing.it).
-  You can view my full educational background and work experience on my [LinkedIn profile](https://www.linkedin.com/in/francesco-mecatti-cs).
+  Previously, during the three years of Bachelor's degree, I was involved in my university's Formula Student team, [MMR E-Driverless](https://www.moremodenaracing.it).
+  You can view my full educational background and work experience on [LinkedIn](https://www.linkedin.com/in/francesco-mecatti-cs), and an up-to-date list of publications\
+  on [Google Scholar](https://scholar.google.com/citations?user=wMwEUTcAAAAJ).
   `,
   avatar: avatarImg,
   socials: {
@@ -70,14 +71,14 @@ export const PROJECTS: Project[] = [
     date: 'Jan 2026',
     description: 'Experiments on Stable Diffusion Inpainting v1.5, used as a neural texture generator, guided by a reference texture and an input anchor patch.',
     imageUrl: diffTextGen,
-    tags: ['PyTorch', 'HF Diffusers', 'IP Adapter', 'Context Free Guidance'],
+    tags: ['PyTorch', 'HF Diffusers', 'IP Adapter', 'Classifier Free Guidance'],
     link: 'https://github.com/mc-cat-tty/diffusion-texture-generator',
     readMore: 'https://github.com/mc-cat-tty/diffusion-texture-generator/blob/main/report.pdf'
   },
   {
     title: 'AD Vehicles Assignments',
     date: 'Nov 2024',
-    description: 'Assignments for the "Autonomous Driving Vehicles" course. Experimenting with LiDAR clustering, pose estimation, vehicles modeling, trajectory planning and modern controls.',
+    description: 'Assignments for the "Autonomous Driving Vehicles" course. Experimenting with LiDAR clustering, pose estimation, vehicle modeling, trajectory planning and modern controls.',
     imageUrl: paavImg,
     tags: ['Python3', 'C++', 'PCL', 'Eigen3', 'Numpy', 'Matplotlib'],
     link: 'https://github.com/mc-cat-tty/paav-assignments',
@@ -120,9 +121,9 @@ export const PROJECTS: Project[] = [
   {
     title: 'LLVM Backend Assignments',
     date: 'Mar 2024',
-    description: 'Custom LLVM 17 transformation passes. Assignments for the "Formal Languages and Compilers" course, front-end module.',
+    description: 'Custom LLVM 17 transformation passes. Assignments for the "Formal Languages and Compilers" course, back-end module.',
     imageUrl: llvmBackendImg,
-    tags: ['C++', 'Clang', 'LLVM 16', 'LLVM IR', 'CMake'],
+    tags: ['C++', 'Clang', 'LLVM 17', 'LLVM IR', 'CMake'],
     link: 'https://github.com/ent0n29/compilers-assignments',
     imageFit: 'contain',
     readMore: BLOG_PATHS.llvmBackendAssignments
@@ -166,7 +167,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'PersonalFinance',
     date: 'Jan 2023',
-    description: 'A GUI personal finance tracking tool. Written in Java for OOP exam. Demonstrates OOP principles and heavily exploits Java streams.',
+    description: 'A GUI personal finance tracking tool. Written in Java for the OOP exam. Demonstrates OOP principles and heavily exploits Java streams.',
     imageUrl: personalFinanceImg,
     tags: ['Java SE 11', 'Swing', 'Doxygen'],
     link: 'https://github.com/mc-cat-tty/PersonalFinance',
@@ -201,7 +202,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'IBM Model F Retrofit',
     date: 'Aug 2020',
-    description: 'Retrofitting an old IBM Model F XT keyboard with an ESP32. Weekend project during the high school.',
+    description: 'Retrofitting an old IBM Model F XT keyboard with an ESP32. Weekend project during high school.',
     imageUrl: ibmModelFImg,
     tags: ['ESP32', 'Arduino Framework'],
     link: 'https://github.com/mc-cat-tty/IBM-Model-F-XT-Keyboard-ESP32',
